@@ -56,9 +56,9 @@ public class MainActivity extends Activity {
     /** 升级检查地址：线上页面里的 app-version / app-apk / app-notes 三行 meta 就是开关 */
     private static final String UPDATE_URL = "https://4mnvj6cd3cr5x.doubao.link/app/app_17kdawt8mf7";
 
-    /** 内部版本号：2.9.31 → 20931（主×10000+次×100+修订），与清单 versionCode 是两套号码 */
-    private static final int VERSION_CODE = 20931;
-    private static final String VERSION_NAME = "2.9.31";
+    /** 内部版本号：2.9.33 → 20933（主×10000+次×100+修订），与清单 versionCode 是两套号码 */
+    private static final int VERSION_CODE = 20933;
+    private static final String VERSION_NAME = "2.9.33";
 
     private WebView web;
     private FrameLayout rootCtl;
@@ -68,8 +68,12 @@ public class MainActivity extends Activity {
     private ValueCallback<Uri[]> filePathCallback;
     private static final int REQ_FILE = 1001;
     private static final int REQ_PERM = 1002;
+    private static final int REQ_SAVE_AS = 1003;
     private String pendingName;
     private byte[] pendingData;
+    private String pendingSaveAsName;
+    private byte[] pendingSaveAsData;
+    private String pendingSaveAsCb;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -557,6 +561,27 @@ public class MainActivity extends Activity {
             }
             return;
         }
+        if (requestCode == REQ_SAVE_AS) {
+            Uri uri = (resultCode == RESULT_OK && data != null) ? data.getData() : null;
+            String cb = pendingSaveAsCb;
+            if (uri != null && pendingSaveAsData != null) {
+                OutputStream os = null;
+                try {
+                    os = getContentResolver().openOutputStream(uri);
+                    os.write(pendingSaveAsData);
+                    os.close();
+                    toast("已保存：" + pendingSaveAsName);
+                    jsCallback(cb, true, pendingSaveAsName);
+                } catch (Exception e) {
+                    toast("保存失败：" + e.getMessage());
+                    jsCallback(cb, false, e.getMessage());
+                }
+            } else {
+                jsCallback(cb, false, "已取消");
+            }
+            pendingSaveAsName = null; pendingSaveAsData = null; pendingSaveAsCb = null;
+            return;
+        }
         super.onActivityResult(requestCode, resultCode, data);
     }
 
@@ -579,6 +604,53 @@ public class MainActivity extends Activity {
             } catch (Exception e) {
                 toast("保存失败：" + e.getMessage());
             }
+        }
+
+        /** 另存为：弹系统文档选择器，由用户自选目录与文件名；结果经 __onBedrockSaveAs 回传网页 */
+        @JavascriptInterface
+        public void saveFileAs(String name, String base64, String cbId) {
+            try {
+                final byte[] bytes = Base64.decode(base64, Base64.DEFAULT);
+                final String nm = (name == null || name.trim().isEmpty()) ? "bedrock-file" : name.trim().replaceAll("[\\\\/:*?\"<>|]", "_");
+                pendingSaveAsName = nm;
+                pendingSaveAsData = bytes;
+                pendingSaveAsCb = cbId;
+                runOnUiThread(new Runnable() {
+                    @Override public void run() {
+                        try {
+                            Intent i = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+                            i.addCategory(Intent.CATEGORY_OPENABLE);
+                            i.setType(mimeOf(nm));
+                            i.putExtra(Intent.EXTRA_TITLE, nm);
+                            startActivityForResult(i, REQ_SAVE_AS);
+                        } catch (Exception e) {
+                            String cb = pendingSaveAsCb;
+                            pendingSaveAsName = null; pendingSaveAsData = null; pendingSaveAsCb = null;
+                            toast("打不开保存面板：" + e.getMessage());
+                            jsCallback(cb, false, e.getMessage());
+                        }
+                    }
+                });
+            } catch (Exception e) {
+                toast("保存失败：" + e.getMessage());
+            }
+        }
+
+        /** 打开系统下载目录（供结果卡片「打开所在文件夹」） */
+        @JavascriptInterface
+        public void openDownloads() {
+            runOnUiThread(new Runnable() {
+                @Override public void run() {
+                    try {
+                        Intent i = new Intent(Intent.ACTION_VIEW);
+                        i.setData(Uri.parse("content://media/external/downloads"));
+                        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                        startActivity(Intent.createChooser(i, "打开下载目录"));
+                    } catch (Exception e) {
+                        toast("没有可打开的文件管理器");
+                    }
+                }
+            });
         }
 
         @JavascriptInterface
@@ -672,6 +744,14 @@ public class MainActivity extends Activity {
             pendingData = null;
         }
         super.onRequestPermissionsResult(requestCode, perms, results);
+    }
+
+    /** 把另存为结果回传网页（onActivityResult / UI 线程内调用） */
+    private void jsCallback(String cbId, boolean ok, String msg) {
+        if (web == null) return;
+        String m = msg == null ? "" : msg.replace("\\", "\\\\").replace("\"", "\\\"").replace("\n", " ").replace("\r", " ");
+        String c = cbId == null ? "" : cbId;
+        web.evaluateJavascript("window.__onBedrockSaveAs&&window.__onBedrockSaveAs(\"" + c + "\"," + (ok ? "true" : "false") + ",\"" + m + "\")", null);
     }
 
     private String mimeOf(String name) {
