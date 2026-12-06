@@ -1,6 +1,6 @@
 {
-  "versionName": "2.9.1",
-  "versionCode": 20901,
-  "apkUrl": "",
-  "notes": "首个带升级提示的版本"
+  "versionName": "2.9.27",
+  "versionCode": 20927,
+  "apkUrl": "https://4mnvj6cd3cr5x.doubao.link/app/app_17kepgsxz7x/bedrock-2.9.27.apk",
+  "notes": "全新导航：顶部固定栏 + 底部四栏，新增首页与我的页，工具改两列卡片"
 }
