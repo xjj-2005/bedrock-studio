@@ -56,9 +56,9 @@ public class MainActivity extends Activity {
     /** 升级检查地址：线上页面里的 app-version / app-apk / app-notes 三行 meta 就是开关 */
     private static final String UPDATE_URL = "https://4mnvj6cd3cr5x.doubao.link/app/app_17kdawt8mf7";
 
-    /** 内部版本号：2.9.27 → 20927（主×10000+次×100+修订），与清单 versionCode 是两套号码 */
-    private static final int VERSION_CODE = 20927;
-    private static final String VERSION_NAME = "2.9.27";
+    /** 内部版本号：2.9.28 → 20928（主×10000+次×100+修订），与清单 versionCode 是两套号码 */
+    private static final int VERSION_CODE = 20928;
+    private static final String VERSION_NAME = "2.9.28";
 
     private WebView web;
     private FrameLayout rootCtl;
@@ -346,7 +346,7 @@ public class MainActivity extends Activity {
         thanks.setTextColor(0xFF9C90B8);
         thanks.setTextSize(12f);
         LinearLayout.LayoutParams thlp = new LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
         thlp.topMargin = (int) (16 * d);
         thanks.setLayoutParams(thlp);
         card.addView(thanks);
