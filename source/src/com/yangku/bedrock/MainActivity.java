@@ -59,9 +59,9 @@ public class MainActivity extends Activity {
     /** 在线机翻代理地址：部署百度翻译代理（Worker/云函数）后回填；留空则机翻补漏不可用。百度 AppID/密钥只在代理侧，APK 不含。 */
     private static final String TRANSLATE_URL = "https://1552695934-38g32zulti.ap-shanghai.tencentscf.com";
 
-    /** 内部版本号：2.9.38 → 20938（主×10000+次×100+修订），与清单 versionCode 是两套号码 */
-    private static final int VERSION_CODE = 20938;
-    private static final String VERSION_NAME = "2.9.38";
+    /** 内部版本号：2.9.39 → 20939（主×10000+次×100+修订），与清单 versionCode 是两套号码 */
+    private static final int VERSION_CODE = 20939;
+    private static final String VERSION_NAME = "2.9.39";
 
     private WebView web;
     private FrameLayout rootCtl;
@@ -857,12 +857,17 @@ public class MainActivity extends Activity {
         web.evaluateJavascript("window.__onBedrockSaveAs&&window.__onBedrockSaveAs(\"" + c + "\"," + (ok ? "true" : "false") + ",\"" + m + "\")", null);
     }
 
-    /** 把机翻结果回传网页：window.__onBedrockTranslate(cbId, ok, 译文/错误) */
-    private void jsCallbackTranslate(String cbId, boolean ok, String msg) {
+    /** 把机翻结果回传网页：window.__onBedrockTranslate(cbId, ok, 译文/错误)；调用可能来自子线程，统一切回主线程再碰 WebView */
+    private void jsCallbackTranslate(final String cbId, final boolean ok, final String msg) {
         if (web == null) return;
-        String m = msg == null ? "" : msg.replace("\\", "\\\\").replace("\"", "\\\"").replace("\n", " ").replace("\r", " ");
-        String c = cbId == null ? "" : cbId;
-        web.evaluateJavascript("window.__onBedrockTranslate&&window.__onBedrockTranslate(\"" + c + "\"," + (ok ? "true" : "false") + ",\"" + m + "\")", null);
+        final String m = msg == null ? "" : msg.replace("\\", "\\\\").replace("\"", "\\\"").replace("\n", " ").replace("\r", " ");
+        final String c = cbId == null ? "" : cbId;
+        runOnUiThread(new Runnable() {
+            public void run() {
+                if (web == null) return;
+                web.evaluateJavascript("window.__onBedrockTranslate&&window.__onBedrockTranslate(\"" + c + "\"," + (ok ? "true" : "false") + ",\"" + m + "\")", null);
+            }
+        });
     }
 
     private String mimeOf(String name) {
