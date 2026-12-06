@@ -1,6 +1,6 @@
 {
-  "versionName": "2.9.44",
-  "versionCode": 20944,
-  "apkUrl": "https://4mnvj6cd3cr5x.doubao.link/app/app_17kepgsxz7x/bedrock-2.9.44.apk",
-  "notes": "移除旧版光影工坊模块，后续重新制作"
+  "versionName": "2.9.45",
+  "versionCode": 20945,
+  "apkUrl": "https://4mnvj6cd3cr5x.doubao.link/app/app_17kepgsxz7x/bedrock-2.9.45.apk",
+  "notes": "界面优化：侧边栏分组与统一矢量图标、首页卡片降高与按钮均分、工具页等高卡片、资源页两行操作区与文件名防溢出"
 }
