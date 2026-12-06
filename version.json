@@ -1,6 +1,6 @@
 {
-  "versionName": "2.9.30",
-  "versionCode": 20930,
-  "apkUrl": "https://4mnvj6cd3cr5x.doubao.link/app/app_17kepgsxz7x/bedrock-2.9.30.apk",
-  "notes": "修复「我的资源」页底部导航高亮误指到工具的问题，应正确高亮「项目」"
+  "versionName": "2.9.31",
+  "versionCode": 20931,
+  "apkUrl": "https://4mnvj6cd3cr5x.doubao.link/app/app_17kepgsxz7x/bedrock-2.9.31.apk",
+  "notes": "新增皮肤人形 3D 预览，优化种子查询与 NBT 解析稳定性"
 }
