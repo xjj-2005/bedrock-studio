@@ -1,6 +1,6 @@
 {
-  "versionName": "2.9.42",
-  "versionCode": 20942,
-  "apkUrl": "https://4mnvj6cd3cr5x.doubao.link/app/app_17kepgsxz7x/bedrock-2.9.42.apk",
-  "notes": "界面优化：去掉模块标题旁的「已完成」状态标签；导入与入库自动剥掉分享临时文件叠加的 share-时间戳- 前缀，保留原始包名"
+  "versionName": "2.9.43",
+  "versionCode": 20943,
+  "apkUrl": "https://4mnvj6cd3cr5x.doubao.link/app/app_17kepgsxz7x/bedrock-2.9.43.apk",
+  "notes": "修复：旧资源条目自动清理 share-时间戳- 前缀并回写库存；汉化包导出不再叠加重复的 -zh_CN / -汉化 后缀"
 }
