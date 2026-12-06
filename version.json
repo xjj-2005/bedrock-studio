@@ -1,6 +1,6 @@
 {
-  "versionName": "2.9.43",
-  "versionCode": 20943,
-  "apkUrl": "https://4mnvj6cd3cr5x.doubao.link/app/app_17kepgsxz7x/bedrock-2.9.43.apk",
-  "notes": "修复：旧资源条目自动清理 share-时间戳- 前缀并回写库存；汉化包导出不再叠加重复的 -zh_CN / -汉化 后缀"
+  "versionName": "2.9.44",
+  "versionCode": 20944,
+  "apkUrl": "https://4mnvj6cd3cr5x.doubao.link/app/app_17kepgsxz7x/bedrock-2.9.44.apk",
+  "notes": "移除旧版光影工坊模块，后续重新制作"
 }
