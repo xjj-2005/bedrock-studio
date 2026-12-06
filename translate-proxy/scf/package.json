@@ -1,0 +1,6 @@
+{
+  "name": "bedrock-translate-scf",
+  "version": "1.0.0",
+  "description": "百度通用翻译 SCF 事件函数代理（无第三方依赖，运行时 Node.js 18）",
+  "main": "index.js"
+}
