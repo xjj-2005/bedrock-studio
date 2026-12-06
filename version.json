@@ -1,6 +1,6 @@
 {
-  "versionName": "2.9.28",
-  "versionCode": 20928,
-  "apkUrl": "https://4mnvj6cd3cr5x.doubao.link/app/app_17kepgsxz7x/bedrock-2.9.28.apk",
-  "notes": "新增深色/浅色主题切换；关于页模块数自动统计；完善我的页反馈入口"
+  "versionName": "2.9.29",
+  "versionCode": 20929,
+  "apkUrl": "https://4mnvj6cd3cr5x.doubao.link/app/app_17kepgsxz7x/bedrock-2.9.29.apk",
+  "notes": "新增本机账号锁：邮箱或手机号注册登录、退出登录与修改密码，本机保持登录"
 }
