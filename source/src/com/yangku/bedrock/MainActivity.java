@@ -56,9 +56,9 @@ public class MainActivity extends Activity {
     /** 升级检查地址：线上页面里的 app-version / app-apk / app-notes 三行 meta 就是开关 */
     private static final String UPDATE_URL = "https://4mnvj6cd3cr5x.doubao.link/app/app_17kdawt8mf7";
 
-    /** 内部版本号：2.9.35 → 20935（主×10000+次×100+修订），与清单 versionCode 是两套号码 */
-    private static final int VERSION_CODE = 20935;
-    private static final String VERSION_NAME = "2.9.35";
+    /** 内部版本号：2.9.36 → 20936（主×10000+次×100+修订），与清单 versionCode 是两套号码 */
+    private static final int VERSION_CODE = 20936;
+    private static final String VERSION_NAME = "2.9.36";
 
     private WebView web;
     private FrameLayout rootCtl;
