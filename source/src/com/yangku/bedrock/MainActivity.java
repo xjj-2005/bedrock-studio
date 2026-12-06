@@ -57,11 +57,11 @@ public class MainActivity extends Activity {
     private static final String UPDATE_URL = "https://4mnvj6cd3cr5x.doubao.link/app/app_17kdawt8mf7";
 
     /** 在线机翻代理地址：部署百度翻译代理（Worker/云函数）后回填；留空则机翻补漏不可用。百度 AppID/密钥只在代理侧，APK 不含。 */
-    private static final String TRANSLATE_URL = "";
+    private static final String TRANSLATE_URL = "https://1552695934-38g32zulti.ap-shanghai.tencentscf.com";
 
-    /** 内部版本号：2.9.37 → 20937（主×10000+次×100+修订），与清单 versionCode 是两套号码 */
-    private static final int VERSION_CODE = 20937;
-    private static final String VERSION_NAME = "2.9.37";
+    /** 内部版本号：2.9.38 → 20938（主×10000+次×100+修订），与清单 versionCode 是两套号码 */
+    private static final int VERSION_CODE = 20938;
+    private static final String VERSION_NAME = "2.9.38";
 
     private WebView web;
     private FrameLayout rootCtl;
