@@ -1,0 +1,7 @@
+name = "bedrock-translate"
+main = "worker.js"
+compatibility_date = "2025-06-01"
+
+# 百度凭证以 Worker Secret 注入，不写进本文件、不进客户端/仓库：
+#   wrangler secret put BAIDU_APPID
+#   wrangler secret put BAIDU_KEY
