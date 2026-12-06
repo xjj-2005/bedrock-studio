@@ -56,9 +56,12 @@ public class MainActivity extends Activity {
     /** 升级检查地址：线上页面里的 app-version / app-apk / app-notes 三行 meta 就是开关 */
     private static final String UPDATE_URL = "https://4mnvj6cd3cr5x.doubao.link/app/app_17kdawt8mf7";
 
-    /** 内部版本号：2.9.36 → 20936（主×10000+次×100+修订），与清单 versionCode 是两套号码 */
-    private static final int VERSION_CODE = 20936;
-    private static final String VERSION_NAME = "2.9.36";
+    /** 在线机翻代理地址：部署百度翻译代理（Worker/云函数）后回填；留空则机翻补漏不可用。百度 AppID/密钥只在代理侧，APK 不含。 */
+    private static final String TRANSLATE_URL = "";
+
+    /** 内部版本号：2.9.37 → 20937（主×10000+次×100+修订），与清单 versionCode 是两套号码 */
+    private static final int VERSION_CODE = 20937;
+    private static final String VERSION_NAME = "2.9.37";
 
     private WebView web;
     private FrameLayout rootCtl;
@@ -713,6 +716,60 @@ public class MainActivity extends Activity {
             toast(msg);
         }
 
+        /** 在线机翻：子线程请求代理，结果经 __onBedrockTranslate 回传网页；代理未配置/失败回 ok=false，网页保留本地译文 */
+        @JavascriptInterface
+        public void translate(final String text, final String cbId) {
+            if (TRANSLATE_URL.trim().isEmpty()) {
+                jsCallbackTranslate(cbId, false, "未配置翻译代理");
+                return;
+            }
+            if (text == null || text.trim().isEmpty()) {
+                jsCallbackTranslate(cbId, false, "空文本");
+                return;
+            }
+            new Thread(new Runnable() {
+                public void run() {
+                    HttpURLConnection conn = null;
+                    try {
+                        URL u = new URL(TRANSLATE_URL);
+                        conn = (HttpURLConnection) u.openConnection();
+                        conn.setConnectTimeout(8000);
+                        conn.setReadTimeout(8000);
+                        conn.setRequestMethod("POST");
+                        conn.setDoOutput(true);
+                        conn.setUseCaches(false);
+                        conn.setRequestProperty("Content-Type", "application/json; charset=utf-8");
+                        conn.setRequestProperty("User-Agent", "BedrockStudio/" + VERSION_CODE);
+                        JSONObject req = new JSONObject();
+                        req.put("q", text);
+                        req.put("from", "en");
+                        req.put("to", "zh");
+                        OutputStream os = conn.getOutputStream();
+                        os.write(req.toString().getBytes("UTF-8"));
+                        os.close();
+                        int status = conn.getResponseCode();
+                        ByteArrayOutputStream bo = new ByteArrayOutputStream();
+                        InputStream in = (status >= 200 && status < 300) ? conn.getInputStream() : conn.getErrorStream();
+                        byte[] buf = new byte[8192];
+                        int n;
+                        while (in != null && (n = in.read(buf)) > 0) bo.write(buf, 0, n);
+                        if (in != null) in.close();
+                        String resp = bo.toString("UTF-8");
+                        JSONObject j = new JSONObject(resp);
+                        if (j.optInt("code", 1) == 0) {
+                            jsCallbackTranslate(cbId, true, j.optString("data", ""));
+                        } else {
+                            jsCallbackTranslate(cbId, false, j.optString("msg", "翻译失败"));
+                        }
+                    } catch (Exception e) {
+                        jsCallbackTranslate(cbId, false, "翻译失败：" + e.getMessage());
+                    } finally {
+                        if (conn != null) conn.disconnect();
+                    }
+                }
+            }).start();
+        }
+
         /** 手动检查更新：底部/我的页的「检查更新」调用 */
         @JavascriptInterface
         public void checkUpdateNow() {
@@ -798,6 +855,14 @@ public class MainActivity extends Activity {
         String m = msg == null ? "" : msg.replace("\\", "\\\\").replace("\"", "\\\"").replace("\n", " ").replace("\r", " ");
         String c = cbId == null ? "" : cbId;
         web.evaluateJavascript("window.__onBedrockSaveAs&&window.__onBedrockSaveAs(\"" + c + "\"," + (ok ? "true" : "false") + ",\"" + m + "\")", null);
+    }
+
+    /** 把机翻结果回传网页：window.__onBedrockTranslate(cbId, ok, 译文/错误) */
+    private void jsCallbackTranslate(String cbId, boolean ok, String msg) {
+        if (web == null) return;
+        String m = msg == null ? "" : msg.replace("\\", "\\\\").replace("\"", "\\\"").replace("\n", " ").replace("\r", " ");
+        String c = cbId == null ? "" : cbId;
+        web.evaluateJavascript("window.__onBedrockTranslate&&window.__onBedrockTranslate(\"" + c + "\"," + (ok ? "true" : "false") + ",\"" + m + "\")", null);
     }
 
     private String mimeOf(String name) {
