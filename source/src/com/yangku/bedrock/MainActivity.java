@@ -56,9 +56,9 @@ public class MainActivity extends Activity {
     /** 升级检查地址：线上页面里的 app-version / app-apk / app-notes 三行 meta 就是开关 */
     private static final String UPDATE_URL = "https://4mnvj6cd3cr5x.doubao.link/app/app_17kdawt8mf7";
 
-    /** 内部版本号：2.9.34 → 20934（主×10000+次×100+修订），与清单 versionCode 是两套号码 */
-    private static final int VERSION_CODE = 20934;
-    private static final String VERSION_NAME = "2.9.34";
+    /** 内部版本号：2.9.35 → 20935（主×10000+次×100+修订），与清单 versionCode 是两套号码 */
+    private static final int VERSION_CODE = 20935;
+    private static final String VERSION_NAME = "2.9.35";
 
     private WebView web;
     private FrameLayout rootCtl;
@@ -636,14 +636,60 @@ public class MainActivity extends Activity {
             }
         }
 
-        /** 打开系统下载目录（供结果卡片「打开所在文件夹」） */
+        /** 分享产物：写缓存临时文件 → ShareProvider 出可读 Uri → 系统分享面板 */
+        @JavascriptInterface
+        public void shareFile(String name, String base64) {
+            try {
+                final byte[] bytes = Base64.decode(base64, Base64.DEFAULT);
+                final String nm = (name == null || name.trim().isEmpty()) ? "bedrock-file" : name.trim().replaceAll("[\\\\/:*?\"<>|]", "_");
+                runOnUiThread(new Runnable() {
+                    @Override public void run() {
+                        File dir = getCacheDir();
+                        // 清掉上一轮分享遗留的临时文件
+                        File[] olds = dir.listFiles();
+                        if (olds != null) {
+                            for (File o : olds) { if (o.getName().startsWith("share-")) o.delete(); }
+                        }
+                        try {
+                            File f = new File(dir, "share-" + System.currentTimeMillis() + "-" + nm);
+                            FileOutputStream fo = new FileOutputStream(f);
+                            fo.write(bytes);
+                            fo.close();
+                            Uri uri = Uri.parse("content://com.yangku.bedrock.shareprovider/" + f.getName());
+                            Intent i = new Intent(Intent.ACTION_SEND);
+                            i.setType(mimeOf(nm));
+                            i.putExtra(Intent.EXTRA_STREAM, uri);
+                            i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                            startActivity(Intent.createChooser(i, "分享到"));
+                        } catch (Exception e) {
+                            toast("分享失败：" + e.getMessage());
+                        }
+                    }
+                });
+            } catch (Exception e) {
+                toast("分享失败：" + e.getMessage());
+            }
+        }
+
+        /** 兜底：尝试拉起系统文件管理器打开下载目录；找不到再回退通用选择器 */
         @JavascriptInterface
         public void openDownloads() {
             runOnUiThread(new Runnable() {
                 @Override public void run() {
                     try {
-                        Intent i = new Intent(Intent.ACTION_VIEW);
-                        i.setData(Uri.parse("content://media/external/downloads"));
+                        Uri dirUri = Uri.parse("content://media/external/downloads");
+                        String[] fms = { "com.android.files", "com.miui.filemanager", "com.google.android.files", "com.android.documentsui" };
+                        for (String pkg : fms) {
+                            try {
+                                Intent t = new Intent(Intent.ACTION_VIEW, dirUri);
+                                t.setPackage(pkg);
+                                t.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                                startActivity(t);
+                                return;
+                            } catch (Exception ignored) { }
+                        }
+                        Intent i = new Intent(Intent.ACTION_VIEW, dirUri);
                         i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
                         startActivity(Intent.createChooser(i, "打开下载目录"));
                     } catch (Exception e) {
