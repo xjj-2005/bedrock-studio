@@ -1,6 +1,6 @@
 {
-  "versionName": "2.9.40",
-  "versionCode": 20940,
-  "apkUrl": "https://4mnvj6cd3cr5x.doubao.link/app/app_17kepgsxz7x/bedrock-2.9.40.apk",
-  "notes": "Addon 汉化升级：除语言文件外，新增扫描物品/方块/实体定义里硬编码的名称与 Boss 名，回写保留颜色码与换行；可选转翻译键，脚本内提示文本暂不处理"
+  "versionName": "2.9.41",
+  "versionCode": 20941,
+  "apkUrl": "https://4mnvj6cd3cr5x.doubao.link/app/app_17kepgsxz7x/bedrock-2.9.41.apk",
+  "notes": "Addon 汉化再升级：除语言文件与定义 JSON 外，新增扫描 JS 脚本里的表单标题、正文、按钮、提示消息与成就/物品/招式数据文本，直写回包并保留颜色码、换行与变量插值；变量引用、贴图路径与翻译键自动跳过"
 }
