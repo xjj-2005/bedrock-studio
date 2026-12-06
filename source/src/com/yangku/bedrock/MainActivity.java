@@ -346,7 +346,7 @@ public class MainActivity extends Activity {
         thanks.setTextColor(0xFF9C90B8);
         thanks.setTextSize(12f);
         LinearLayout.LayoutParams thlp = new LinearLayout.LayoutParams(
-            LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+            LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
         thlp.topMargin = (int) (16 * d);
         thanks.setLayoutParams(thlp);
         card.addView(thanks);
