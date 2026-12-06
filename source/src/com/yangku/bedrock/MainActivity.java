@@ -60,8 +60,8 @@ public class MainActivity extends Activity {
     private static final String TRANSLATE_URL = "https://1552695934-38g32zulti.ap-shanghai.tencentscf.com";
 
     /** 内部版本号：2.9.40 → 20940（主×10000+次×100+修订），与清单 versionCode 是两套号码 */
-    private static final int VERSION_CODE = 20943;
-    private static final String VERSION_NAME = "2.9.43";
+    private static final int VERSION_CODE = 20944;
+    private static final String VERSION_NAME = "2.9.44";
 
     private WebView web;
     private FrameLayout rootCtl;
