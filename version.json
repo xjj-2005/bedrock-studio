@@ -1,6 +1,6 @@
 {
-  "versionName": "2.9.29",
-  "versionCode": 20929,
-  "apkUrl": "https://4mnvj6cd3cr5x.doubao.link/app/app_17kepgsxz7x/bedrock-2.9.29.apk",
-  "notes": "新增本机账号锁：邮箱或手机号注册登录、退出登录与修改密码，本机保持登录"
+  "versionName": "2.9.30",
+  "versionCode": 20930,
+  "apkUrl": "https://4mnvj6cd3cr5x.doubao.link/app/app_17kepgsxz7x/bedrock-2.9.30.apk",
+  "notes": "修复「我的资源」页底部导航高亮误指到工具的问题，应正确高亮「项目」"
 }
