@@ -1,6 +1,6 @@
 {
-  "versionName": "2.9.34",
-  "versionCode": 20934,
-  "apkUrl": "https://4mnvj6cd3cr5x.doubao.link/app/app_17kepgsxz7x/bedrock-2.9.34.apk",
-  "notes": "我的资源下载与打包导出同样弹出结果卡片，可打开所在文件夹或另存为自选目录；包类产物导出自动收入我的资源"
+  "versionName": "2.9.35",
+  "versionCode": 20935,
+  "apkUrl": "https://4mnvj6cd3cr5x.doubao.link/app/app_17kepgsxz7x/bedrock-2.9.35.apk",
+  "notes": "结果卡片支持系统分享到其他 App，可另存为自选目录；包类产物导出自动收入我的资源"
 }

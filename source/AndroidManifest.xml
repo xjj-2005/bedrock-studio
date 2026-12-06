@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.yangku.bedrock"
-    android:versionCode="35"
-    android:versionName="2.9.34">
+    android:versionCode="36"
+    android:versionName="2.9.35">
 
     <uses-sdk android:minSdkVersion="24" android:targetSdkVersion="34" />
 
@@ -35,6 +35,11 @@
         <provider
             android:name=".ApkProvider"
             android:authorities="com.yangku.bedrock.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+        <provider
+            android:name=".ShareProvider"
+            android:authorities="com.yangku.bedrock.shareprovider"
             android:exported="false"
             android:grantUriPermissions="true" />
     </application>
