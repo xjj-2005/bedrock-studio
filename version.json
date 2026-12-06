@@ -1,6 +1,6 @@
 {
-  "versionName": "2.9.31",
-  "versionCode": 20931,
-  "apkUrl": "https://4mnvj6cd3cr5x.doubao.link/app/app_17kepgsxz7x/bedrock-2.9.31.apk",
-  "notes": "新增皮肤人形 3D 预览，优化种子查询与 NBT 解析稳定性"
+  "versionName": "2.9.32",
+  "versionCode": 20932,
+  "apkUrl": "https://4mnvj6cd3cr5x.doubao.link/app/app_17kepgsxz7x/bedrock-2.9.32.apk",
+  "notes": "新增光影工坊（雾效、PBR 图层与发光说明）；修复 App 内产物无法下载到本地的问题"
 }
