@@ -1,6 +1,6 @@
 {
-  "versionName": "2.9.38",
-  "versionCode": 20938,
-  "apkUrl": "https://4mnvj6cd3cr5x.doubao.link/app/app_17kepgsxz7x/bedrock-2.9.38.apk",
-  "notes": "Addon 汉化在线机翻代理已接通，自动补漏未译词条；保留本地通用词汇与颜色码自动剥离，可逐条手改"
+  "versionName": "2.9.39",
+  "versionCode": 20939,
+  "apkUrl": "https://4mnvj6cd3cr5x.doubao.link/app/app_17kepgsxz7x/bedrock-2.9.39.apk",
+  "notes": "修复在线机翻回调导致的闪退；Addon 汉化联网补漏未译词条，保留本地通用词汇与颜色码自动剥离，可逐条手改"
 }
