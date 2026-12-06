@@ -22,7 +22,7 @@
 2. Releases → Draft a new release → Tag 填 `v2.10.0` → 把 apk 拖进去，文件名保持 `基岩工坊-2.10.0.apk` → Publish
 3. 下载链接形状固定为：
 
-   `https://github.com/xjj-2005/bedrock-studio/releases/download/v2.10.0/基岩工坊-2.10.0.apk`
+   `https://github.com/yangku-dev/bedrock-studio/releases/download/v2.10.0/基岩工坊-2.10.0.apk`
 
 4. 把链接写进应用页面头部的 `<meta name="app-apk">`，并把 `<meta name="app-version">` 改成新版本号，重新发布页面
 
