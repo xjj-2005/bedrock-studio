@@ -1,6 +1,6 @@
 {
-  "versionName": "2.9.36",
-  "versionCode": 20936,
-  "apkUrl": "https://4mnvj6cd3cr5x.doubao.link/app/app_17kepgsxz7x/bedrock-2.9.36.apk",
-  "notes": "扩充 Addon 汉化词典，补充常见模组物品与 UI 词汇；结果卡片支持系统分享，可另存为自选目录"
+  "versionName": "2.9.37",
+  "versionCode": 20937,
+  "apkUrl": "https://4mnvj6cd3cr5x.doubao.link/app/app_17kepgsxz7x/bedrock-2.9.37.apk",
+  "notes": "Addon 汉化新增在线机翻补漏（需配置翻译代理）；扩充本地通用词汇，译文自动去除颜色码"
 }
