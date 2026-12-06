@@ -1,6 +1,6 @@
 {
-  "versionName": "2.9.32",
-  "versionCode": 20932,
-  "apkUrl": "https://4mnvj6cd3cr5x.doubao.link/app/app_17kepgsxz7x/bedrock-2.9.32.apk",
-  "notes": "新增光影工坊（雾效、PBR 图层与发光说明）；修复 App 内产物无法下载到本地的问题"
+  "versionName": "2.9.33",
+  "versionCode": 20933,
+  "apkUrl": "https://4mnvj6cd3cr5x.doubao.link/app/app_17kepgsxz7x/bedrock-2.9.33.apk",
+  "notes": "包类产物导出自动收入我的资源；新增导出结果卡片，可打开所在文件夹、去我的资源或另存为自选目录"
 }
