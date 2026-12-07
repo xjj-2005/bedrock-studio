@@ -1,6 +1,6 @@
 {
-  "versionName": "2.9.57",
-  "versionCode": 20957,
-  "apkUrl": "https://4mnvj6cd3cr5x.doubao.link/app/app_17kepgsxz7x/bedrock-2.9.57.apk",
-  "notes": "移除积分商城；积分更名为 DK；抽奖耗 50 DK，奖池 20/30/40/50/100 DK 与体验会员 1 天，会员最稀有"
+  "versionName": "2.9.58",
+  "versionCode": 20958,
+  "apkUrl": "https://4mnvj6cd3cr5x.doubao.link/app/app_17kepgsxz7x/bedrock-2.9.58.apk",
+  "notes": "注册需绑定手机短信验证；新用户两次免费导出；生成类产物导出消耗 20 DK"
 }
