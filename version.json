@@ -1,6 +1,6 @@
 {
-  "versionName": "2.9.54",
-  "versionCode": 20954,
-  "apkUrl": "https://4mnvj6cd3cr5x.doubao.link/app/app_17kepgsxz7x/bedrock-2.9.54.apk",
-  "notes": "账号与昵称上云同步，积分成长云端备份；头像保存在本机"
+  "versionName": "2.9.55",
+  "versionCode": 20955,
+  "apkUrl": "https://4mnvj6cd3cr5x.doubao.link/app/app_17kepgsxz7x/bedrock-2.9.55.apk",
+  "notes": "昵称改为应用内弹层编辑；抽奖结果显示优化；签到、刮刮乐、抽奖改由服务端记账，修复积分回弹导致可无限抽奖"
 }
