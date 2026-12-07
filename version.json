@@ -1,6 +1,6 @@
 {
-  "versionName": "2.9.55",
-  "versionCode": 20955,
-  "apkUrl": "https://4mnvj6cd3cr5x.doubao.link/app/app_17kepgsxz7x/bedrock-2.9.55.apk",
-  "notes": "昵称改为应用内弹层编辑；抽奖结果显示优化；签到、刮刮乐、抽奖改由服务端记账，修复积分回弹导致可无限抽奖"
+  "versionName": "2.9.56",
+  "versionCode": 20956,
+  "apkUrl": "https://4mnvj6cd3cr5x.doubao.link/app/app_17kepgsxz7x/bedrock-2.9.56.apk",
+  "notes": "抽奖消耗调整为 50 积分；奖池更新为 20/30/40/50/100 积分与体验会员 1 天，会员最稀有"
 }
