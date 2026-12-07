@@ -1,1 +1,1 @@
-/workspace/bedrock/MainActivity.java
+file:///workspace/bedrock/MainActivity.java
