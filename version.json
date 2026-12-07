@@ -1,6 +1,6 @@
 {
-  "versionName": "2.9.50",
-  "versionCode": 20950,
-  "apkUrl": "https://4mnvj6cd3cr5x.doubao.link/app/app_17kepgsxz7x/bedrock-2.9.50.apk",
-  "notes": "每个页面顶部增加返回键，支持左边缘滑屏返回与安卓系统返回键逐级回退；按访问历史返回上一页"
+  "versionName": "2.9.51",
+  "versionCode": 20951,
+  "apkUrl": "https://4mnvj6cd3cr5x.doubao.link/app/app_17kepgsxz7x/bedrock-2.9.51.apk",
+  "notes": "注册演示验证码常驻显示在页面上（本机演示，不发送邮件）；页面返回键、左边缘滑屏与系统返回键逐级回退"
 }
