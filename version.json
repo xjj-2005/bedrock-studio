@@ -1,6 +1,6 @@
 {
-  "versionName": "2.9.52",
-  "versionCode": 20952,
-  "apkUrl": "https://4mnvj6cd3cr5x.doubao.link/app/app_17kepgsxz7x/bedrock-2.9.52.apk",
-  "notes": "注册页验证码显示文案精简；页面返回键、左边缘滑屏与系统返回键逐级回退"
+  "versionName": "2.9.53",
+  "versionCode": 20953,
+  "apkUrl": "https://4mnvj6cd3cr5x.doubao.link/app/app_17kepgsxz7x/bedrock-2.9.53.apk",
+  "notes": "积分、签到、连续天数、累计、日历、刮刮乐与单次解锁按本机账号隔离；旧版全局积分一次性迁入首次登录账号"
 }
