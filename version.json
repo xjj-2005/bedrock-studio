@@ -1,6 +1,6 @@
 {
-  "versionName": "2.9.47",
-  "versionCode": 20947,
-  "apkUrl": "https://4mnvj6cd3cr5x.doubao.link/app/app_17kepgsxz7x/bedrock-2.9.47.apk",
-  "notes": "新增套餐介绍与成长计划：四档会员套餐、连续签到日历、阶梯奖励、幸运抽奖、每日刮刮乐与视频投稿；我的页账号卡改版"
+  "versionName": "2.9.48",
+  "versionCode": 20948,
+  "apkUrl": "https://4mnvj6cd3cr5x.doubao.link/app/app_17kepgsxz7x/bedrock-2.9.48.apk",
+  "notes": "修复套餐购买占位外链：未配置真实购买地址前，购买与卡密入口不再跳转外部浏览器死链，改为应用内提示"
 }
