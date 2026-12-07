@@ -1,6 +1,6 @@
 {
-  "versionName": "2.9.48",
-  "versionCode": 20948,
-  "apkUrl": "https://4mnvj6cd3cr5x.doubao.link/app/app_17kepgsxz7x/bedrock-2.9.48.apk",
-  "notes": "修复套餐购买占位外链：未配置真实购买地址前，购买与卡密入口不再跳转外部浏览器死链，改为应用内提示"
+  "versionName": "2.9.49",
+  "versionCode": 20949,
+  "apkUrl": "https://4mnvj6cd3cr5x.doubao.link/app/app_17kepgsxz7x/bedrock-2.9.49.apk",
+  "notes": "新增登录/注册与游客模式：邮箱账号登录注册、本地演示验证码；游客可使用基础工具，套餐、签到抽奖、会员与积分等功能需登录后使用"
 }
