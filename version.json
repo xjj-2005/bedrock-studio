@@ -1,6 +1,6 @@
 {
-  "versionName": "2.9.51",
-  "versionCode": 20951,
-  "apkUrl": "https://4mnvj6cd3cr5x.doubao.link/app/app_17kepgsxz7x/bedrock-2.9.51.apk",
-  "notes": "注册演示验证码常驻显示在页面上（本机演示，不发送邮件）；页面返回键、左边缘滑屏与系统返回键逐级回退"
+  "versionName": "2.9.52",
+  "versionCode": 20952,
+  "apkUrl": "https://4mnvj6cd3cr5x.doubao.link/app/app_17kepgsxz7x/bedrock-2.9.52.apk",
+  "notes": "注册页验证码显示文案精简；页面返回键、左边缘滑屏与系统返回键逐级回退"
 }
