@@ -1,6 +1,6 @@
 {
-  "versionName": "2.9.49",
-  "versionCode": 20949,
-  "apkUrl": "https://4mnvj6cd3cr5x.doubao.link/app/app_17kepgsxz7x/bedrock-2.9.49.apk",
-  "notes": "新增登录/注册与游客模式：邮箱账号登录注册、本地演示验证码；游客可使用基础工具，套餐、签到抽奖、会员与积分等功能需登录后使用"
+  "versionName": "2.9.50",
+  "versionCode": 20950,
+  "apkUrl": "https://4mnvj6cd3cr5x.doubao.link/app/app_17kepgsxz7x/bedrock-2.9.50.apk",
+  "notes": "每个页面顶部增加返回键，支持左边缘滑屏返回与安卓系统返回键逐级回退；按访问历史返回上一页"
 }
