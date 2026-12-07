@@ -1,6 +1,6 @@
 {
-  "versionName": "2.9.53",
-  "versionCode": 20953,
-  "apkUrl": "https://4mnvj6cd3cr5x.doubao.link/app/app_17kepgsxz7x/bedrock-2.9.53.apk",
-  "notes": "积分、签到、连续天数、累计、日历、刮刮乐与单次解锁按本机账号隔离；旧版全局积分一次性迁入首次登录账号"
+  "versionName": "2.9.54",
+  "versionCode": 20954,
+  "apkUrl": "https://4mnvj6cd3cr5x.doubao.link/app/app_17kepgsxz7x/bedrock-2.9.54.apk",
+  "notes": "账号与昵称上云同步，积分成长云端备份；头像保存在本机"
 }
