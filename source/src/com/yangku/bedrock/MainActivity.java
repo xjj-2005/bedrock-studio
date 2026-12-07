@@ -60,8 +60,8 @@ public class MainActivity extends Activity {
     private static final String TRANSLATE_URL = "https://1552695934-38g32zulti.ap-shanghai.tencentscf.com";
 
     /** 内部版本号：2.9.40 → 20940（主×10000+次×100+修订），与清单 versionCode 是两套号码 */
-    private static final int VERSION_CODE = 20949;
-    private static final String VERSION_NAME = "2.9.49";
+    private static final int VERSION_CODE = 20950;
+    private static final String VERSION_NAME = "2.9.50";
 
     private WebView web;
     private FrameLayout rootCtl;
@@ -77,6 +77,7 @@ public class MainActivity extends Activity {
     private String pendingSaveAsName;
     private byte[] pendingSaveAsData;
     private String pendingSaveAsCb;
+    private volatile boolean webCanBack = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -592,6 +593,10 @@ public class MainActivity extends Activity {
     public boolean onKeyDown(int keyCode, KeyEvent event) {
         if (keyCode == KeyEvent.KEYCODE_BACK) {
             if (banner != null) { closeBanner(); return true; }
+            if (webCanBack && web != null) {
+                web.evaluateJavascript("window.__routerBack && window.__routerBack()", null);
+                return true;
+            }
             if (web != null && web.canGoBack()) { web.goBack(); return true; }
         }
         return super.onKeyDown(keyCode, event);
@@ -607,6 +612,12 @@ public class MainActivity extends Activity {
             } catch (Exception e) {
                 toast("保存失败：" + e.getMessage());
             }
+        }
+
+        /** 网页告知原生：当前路由栈是否还能返回；供物理返回键优先走网页回退 */
+        @JavascriptInterface
+        public void setWebCanBack(boolean canBack) {
+            webCanBack = canBack;
         }
 
         /** 另存为：弹系统文档选择器，由用户自选目录与文件名；结果经 __onBedrockSaveAs 回传网页 */
