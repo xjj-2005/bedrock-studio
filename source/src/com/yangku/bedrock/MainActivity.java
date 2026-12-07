@@ -1,1 +1,1 @@
-/home/user/Doubao/chats/38458672566973186/deliver/source/src/com/yangku/bedrock/MainActivity.java
+/workspace/bedrock/MainActivity.java
