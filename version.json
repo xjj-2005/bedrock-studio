@@ -1,6 +1,6 @@
 {
-  "versionName": "2.9.66",
-  "versionCode": 20966,
-  "apkUrl": "https://4mnvj6cd3cr5x.doubao.link/app/app_17kepgsxz7x/bedrock-2.9.66.apk",
-  "notes": "AI 助手支持多轮上下文延续，新增快捷提示词条；生成结果展示制作步骤与中文总结；条目取值自动校验，非法枚举按默认处理"
+  "versionName": "2.9.67",
+  "versionCode": 20967,
+  "apkUrl": "https://4mnvj6cd3cr5x.doubao.link/app/app_17kepgsxz7x/bedrock-2.9.67.apk",
+  "notes": "Addon 工作台生成器补全：村民交易表自动挂载实体、唱片自定义音效定义、成就触发类型注释、投掷物命中伤害与击退组件、粒子朝向模式与纯色染色"
 }
