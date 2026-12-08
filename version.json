@@ -1,6 +1,6 @@
 {
-  "versionName": "2.9.65",
-  "versionCode": 20965,
-  "apkUrl": "https://4mnvj6cd3cr5x.doubao.link/app/app_17kepgsxz7x/bedrock-2.9.65.apk",
-  "notes": "AI 生成结果可直接导出 .mcaddon；出包前自动校验，拦截命名非法、缺材料等坏包；内置基岩版本对照表按目标版本兼容生成"
+  "versionName": "2.9.66",
+  "versionCode": 20966,
+  "apkUrl": "https://4mnvj6cd3cr5x.doubao.link/app/app_17kepgsxz7x/bedrock-2.9.66.apk",
+  "notes": "AI 助手支持多轮上下文延续，新增快捷提示词条；生成结果展示制作步骤与中文总结；条目取值自动校验，非法枚举按默认处理"
 }
