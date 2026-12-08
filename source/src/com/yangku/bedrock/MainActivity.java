@@ -59,9 +59,9 @@ public class MainActivity extends Activity {
     /** 在线机翻代理地址：部署百度翻译代理（Worker/云函数）后回填；留空则机翻补漏不可用。百度 AppID/密钥只在代理侧，APK 不含。 */
     private static final String TRANSLATE_URL = "https://1552695934-38g32zulti.ap-shanghai.tencentscf.com";
 
-    /** 内部版本号：2.9.61 → 20961（主×10000+次×100+修订），与清单 versionCode 是两套号码 */
-    private static final int VERSION_CODE = 20961;
-    private static final String VERSION_NAME = "2.9.61";
+    /** 内部版本号：2.9.62 → 20962（主×10000+次×100+修订），与清单 versionCode 是两套号码 */
+    private static final int VERSION_CODE = 20962;
+    private static final String VERSION_NAME = "2.9.62";
 
     private WebView web;
     private FrameLayout rootCtl;
