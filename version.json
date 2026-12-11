@@ -1,6 +1,6 @@
 {
-  "versionName": "2.9.67",
-  "versionCode": 20967,
-  "apkUrl": "https://4mnvj6cd3cr5x.doubao.link/app/app_17kepgsxz7x/bedrock-2.9.67.apk",
-  "notes": "Addon 工作台生成器补全：村民交易表自动挂载实体、唱片自定义音效定义、成就触发类型注释、投掷物命中伤害与击退组件、粒子朝向模式与纯色染色"
+  "versionName": "2.9.69",
+  "versionCode": 20969,
+  "apkUrl": "https://4mnvj6cd3cr5x.doubao.link/app/app_17kepgsxz7x/bedrock-2.9.69.apk",
+  "notes": "汉化工具链补全：命令多段拆分与分桶编号、书与笔识别与书页自动分页、脚本静态拼接合并与命令口径区分；14 语言兜底、占位名登记、版本风险与未引用键提示；存档 NBT 回写与 CSV 导入"
 }
